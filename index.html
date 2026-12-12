@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قِصّة — خلفَ كلِّ بابٍ حكاية</title>
+<meta name="claude:search" content="Website for an Arabic story channel that tells history, Arab heritage and prophets' stories in short illustrated narrated episodes. A closed door in a dark wall swings open as you scroll, light floods out and the camera passes through into a moving scene; then a hall of six doors opens onto each story with its art, episode count and links. Night palette with lamp-gold light and calligraphic Arabic type, like a storyteller's doorway.">
+<meta name="description" content="قِصّة: حكاياتٌ من التاريخ وقصص الأنبياء، مرسومةٌ ومرويّةٌ بالفصحى، في حلقاتٍ قصيرة على إنستغرام ويوتيوب.">
+<meta name="theme-color" content="#0c0a08">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="قِصّة">
+<meta property="og:title" content="قِصّة — خلفَ كلِّ بابٍ حكاية">
+<meta property="og:description" content="حكاياتٌ من التاريخ وقصص الأنبياء، مرسومةٌ ومرويّة، في حلقاتٍ لا تتجاوز ثلاث دقائق.">
+<meta property="og:url" content="https://qissa-ar.com/">
+<meta property="og:image" content="https://qissa-ar.com/assets/img/og-door.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="بابٌ خشبيٌّ مغلق في قوسٍ حجري، يتسلّل من تحته خيطُ ضوء، وتحته: قِصّة، خلفَ كلِّ بابٍ حكاية">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://qissa-ar.com/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/aref-ruqaa-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/door-leaf.webp" as="image" media="(min-width: 900px)">
+<link rel="preload" href="assets/img/door-leaf-md.webp" as="image" media="(max-width: 899px)">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<style>
+/* VOICE: a storyteller at night — few words, low light, slightly eerie.
+   IDEA: the page is a doorway in a dark wall; scrolling opens it and walks you through.
+   PICTURE: the channel's own frames and clips, seen through doors.
+   COLOUR and TYPE: warm black wall, lamp-gold light, each story a room in its own palette; Aref Ruqaa display, IBM Plex Sans Arabic text.
+   LAYOUT: one door, then a hall of six doors, then a room per story, then the house rules and the address. */
+@font-face{font-family:"Ruqaa";src:url(assets/fonts/aref-ruqaa-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:"Ruqaa";src:url(assets/fonts/aref-ruqaa-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Plex";src:url(assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:"Plex";src:url(assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:"Plex";src:url(assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011,U+204F,U+2E41}
+@font-face{font-family:"Plex";src:url(assets/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Plex";src:url(assets/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+
+:root{
+  --night:#0c0a08;--parch:#efe4cf;--parch-2:#d6c9ae;--lamp:#f0a84b;--lamp-rgb:240 168 75;
+  --line:rgb(239 228 207 / .12);
+  --display:"Ruqaa","Plex",serif;--text:"Plex","IBM Plex Sans Arabic","Segoe UI","Geeza Pro",sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --leaf:linear-gradient(90deg,rgb(0 0 0 / .38),transparent 16%,transparent 84%,rgb(0 0 0 / .48)),repeating-linear-gradient(90deg,rgb(255 255 255 / .02) 0 2px,transparent 2px 9px),linear-gradient(180deg,#2c2117,#1a130c);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .94  0 0 0 0 .86  0 0 0 0 .70  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;scrollbar-color:#4a3826 var(--night)}
+html:not(.has-lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--night) var(--grain);color:var(--parch);font-family:var(--text);font-size:1.125rem;line-height:1.85;text-rendering:optimizeLegibility}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.35em;text-decoration-thickness:1px}
+::selection{background:var(--lamp);color:var(--night)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:12px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}
+.skip{position:absolute;inset-inline-start:1rem;top:-4rem;z-index:30;background:var(--lamp);color:var(--night);padding:.5rem 1rem;border-radius:999px;text-decoration:none}
+.skip:focus{top:1rem}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:2rem;padding:.45rem clamp(1.25rem,4vw,3rem);background:linear-gradient(var(--night) 10%,rgb(12 10 8 / 0));pointer-events:none;transition:background-color .4s,box-shadow .4s}
+.past-hero .top,.no-js .top{background:rgb(12 10 8 / .94);box-shadow:0 1px 0 var(--line)}
+.top>*{pointer-events:auto}
+.brand{font-family:var(--display);font-size:1.9rem;line-height:1;text-decoration:none;transition:opacity .6s}
+.js:not(.past-hero):not(.static) .brand{opacity:0;pointer-events:none}
+.top nav{display:flex;gap:1.75rem;margin-inline-start:auto;font-size:1rem}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--parch-2);transition:color .3s}
+.top nav a:hover{color:var(--parch)}
+.top .ig{display:grid;place-items:center;width:2.75rem;height:2.75rem;color:var(--parch-2);transition:color .3s}
+.top .ig:hover{color:var(--lamp)}
+.top .ig svg{width:1.2rem;height:1.2rem}
+@media (max-width:640px){.top nav{gap:1.1rem;font-size:.95rem}.top .ig{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#stories">تخطَّ إلى القصص</a>
+<header class="top">
+  <a class="brand" href="#top" aria-label="قِصّة — العودة إلى البداية">قِصّة</a>
+  <nav aria-label="القائمة"><a href="#stories">القصص</a><a href="#about">عن قِصّة</a><a href="#contact">تواصل</a></nav>
+  <a class="ig" href="https://www.instagram.com/qissa_ar/" rel="me noopener" target="_blank" aria-label="قِصّة على إنستغرام"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
+</header>
+
+<main id="top">
+<style>
+/* ---------- the threshold ---------- */
+.stage{--light:0;--flick:1;--h:min(62svh,640px,calc(100svh - 160px));position:relative;height:100svh;min-height:min-content;display:grid;align-content:center;justify-items:center;padding:4.5rem 1.25rem 1.5rem;overflow:hidden;isolation:isolate}
+.stage::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 36% 55% at 50% 52%,rgb(var(--lamp-rgb) / calc((.03 + .12 * var(--light)) * var(--flick))),transparent 72%)}
+.dust{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.lintel{font-size:clamp(3.4rem,10vw,6rem);line-height:1;padding-bottom:.15em;border-bottom:1px solid rgb(239 228 207 / .2);min-width:min(16rem,60vw);text-align:center;text-shadow:0 2px 24px rgb(0 0 0 / .95),0 0 3px rgb(0 0 0 / .8);position:relative;z-index:2}
+/* the doorway: measurements of the opening inside each wall photograph */
+.door{position:relative;z-index:1;--arch:1;--ox:570;--oy:130;--ow:394;--oh:800;--W:1536;--archv:24.625%;will-change:transform}
+.door__wall{position:absolute;z-index:-2;pointer-events:none;width:calc(var(--h) * var(--W) / var(--oh));max-width:none;height:auto;left:calc(var(--h) * var(--ox) / var(--oh) * -1);top:calc(var(--h) * var(--oy) / var(--oh) * -1);
+  filter:brightness(calc((.5 + .55 * var(--light)) * (.92 + .08 * var(--flick))));
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.door__frame{position:relative;height:var(--h);aspect-ratio:var(--ow) / var(--oh);perspective:2400px;background:#030202;border-radius:calc(50% * var(--arch)) calc(50% * var(--arch)) 0 0 / calc(var(--archv) * var(--arch)) calc(var(--archv) * var(--arch)) 0 0;box-shadow:0 0 calc(30px * var(--flick)) rgb(var(--lamp-rgb) / calc(.10 + .1 * var(--light)))}
+.door__view,.door__glow,.door__veil{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+.door__view{object-fit:cover;filter:brightness(calc(.7 + .3 * var(--light)))}
+.door__glow{pointer-events:none;opacity:0;mix-blend-mode:screen;background:linear-gradient(270deg,rgb(255 220 160 / .95),rgb(var(--lamp-rgb) / .6) 8%,rgb(var(--lamp-rgb) / 0) 30%)}
+.door__leaf{position:absolute;inset:0;z-index:1;transform-origin:left center;background:url(assets/img/door-leaf.webp) center/100% 100% no-repeat;filter:brightness(calc(.78 + .1 * var(--flick)));backface-visibility:hidden;will-change:transform}
+@media (max-width:899px){.door__leaf{background-image:url(assets/img/door-leaf-md.webp)}}
+.door__leaf::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgb(0 0 0 / .25),transparent 25%,transparent 70%,rgb(0 0 0 / .35))}
+.door__key{position:absolute;left:88%;top:60.7%;width:1.9%;height:2.7%;translate:-50% -50%;border-radius:45% 45% 20% 20%;background:radial-gradient(circle at 50% 35%,#fff3d6,#ffc46e 45%,rgb(var(--lamp-rgb) / 0) 75%);filter:blur(.4px) drop-shadow(0 0 calc(6px * var(--flick)) rgb(var(--lamp-rgb) / .95));opacity:calc(.75 + .25 * var(--flick))}
+.door__sill{position:absolute;left:4px;right:4px;bottom:-2px;height:3px;z-index:2;background:#ffd79a;border-radius:2px;filter:blur(1px);box-shadow:0 0 16px 5px rgb(var(--lamp-rgb) / calc(.6 * var(--flick)))}
+.door__spill{position:absolute;top:calc(var(--h) - 2px);left:50%;width:calc(var(--h) * 1.1);height:min(14svh,140px);translate:-50% 0;z-index:-1;pointer-events:none;mix-blend-mode:screen;
+  clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);background:linear-gradient(rgb(255 190 110 / .75),rgb(var(--lamp-rgb) / 0) 85%);filter:blur(6px);transform-origin:50% 0}
+.door__veil{z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgb(12 10 8 / .9) 100%)}
+.threshold__words{display:grid;justify-items:center;gap:.6rem;text-align:center;max-width:30rem;position:relative;z-index:2;text-shadow:0 2px 18px rgb(0 0 0 / .95),0 0 2px rgb(0 0 0 / .9)}
+.tagline{font-family:var(--display);font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.3}
+.lede{color:var(--parch);opacity:.9;font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.8}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:.5rem}
+.cue{position:absolute;left:clamp(1.25rem,4vw,3rem);bottom:2rem;display:grid;justify-items:center;gap:.6rem;font-size:.85rem;color:var(--parch-2);writing-mode:vertical-rl;z-index:2}
+.cue::after{content:"";width:1px;height:56px;background:linear-gradient(var(--lamp),transparent);animation:cue 2.4s var(--ease-out) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* wide screens: the door stands in the middle of the wall, the words are written beside it */
+@media (orientation:landscape) and (min-width:900px),(orientation:landscape) and (max-height:540px){
+  .stage{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(2rem,5vw,5rem);row-gap:1.4rem;align-content:stretch}
+  .door{grid-column:2;grid-row:1 / -1;align-self:center}
+  .lintel{grid-column:1;grid-row:2;align-self:end}
+  .threshold__words{grid-column:1;grid-row:3;align-self:start}
+}
+/* tall screens: the portrait wall, words above the arch and below the step */
+@media (orientation:portrait),(max-width:899px) and (min-height:541px){
+  .stage{gap:0;--h:min(46svh,480px,calc((100svh - 330px) / 1.5))}
+  .door{--ox:350;--oy:483;--ow:323;--oh:640;--W:1024;--archv:25.23%}
+  .door__wall{-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+  .lintel{margin-bottom:calc(var(--h) * .26)}
+  .threshold__words{margin-top:calc(var(--h) * .21)}
+  .cue{display:none}
+}
+@media (orientation:portrait) and (max-height:760px){.lede{display:none}.stage{--h:min(46svh,480px,calc((100svh - 270px) / 1.5))}}
+@media (orientation:landscape) and (max-height:540px){.lede,.cue{display:none}.stage{padding-block:3.4rem .75rem;--h:min(calc(100svh - 92px),330px)}.lintel{font-size:2.6rem}.tagline{font-size:1.35rem}}
+/* phones older than iOS 15.4 have no svh: use vh */
+@supports not (height:1svh){
+  .stage{--h:min(62vh,640px,calc(100vh - 160px));height:100vh}
+  .door__spill{height:min(14vh,140px)}
+  @media (orientation:portrait),(max-width:899px) and (min-height:541px){.stage{--h:min(46vh,480px,calc((100vh - 330px) / 1.5))}}
+  @media (orientation:portrait) and (max-height:760px){.stage{--h:min(46vh,480px,calc((100vh - 270px) / 1.5))}}
+  @media (orientation:landscape) and (max-height:540px){.stage{--h:min(calc(100vh - 92px),330px)}}
+  .no-js .stage,.static .stage{height:auto;min-height:100vh}
+}
+
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:46px;padding:.65em 1.6em;border-radius:999px;font-family:var(--text);font-weight:600;font-size:1rem;line-height:1.4;text-decoration:none;transition:background-color .3s,color .3s,border-color .3s}
+.btn--light{background:var(--lamp);color:var(--night)}
+.btn--light:hover{background:#f6c37c}
+.btn--line{border:1px solid rgb(239 228 207 / .35)}
+.btn--line:hover{border-color:var(--parch)}
+.threshold__words .btn--line{background:rgb(12 10 8 / .55)}
+.btn svg{width:1.15em;height:1.15em}
+
+/* states without the scroll film */
+.no-js .door__leaf,.static .door__leaf{transform:rotateY(86deg)}
+.no-js .door__sill,.static .door__sill{opacity:0}
+.no-js .stage,.static .stage{--light:1;height:auto;min-height:100svh;padding-block:5rem 3rem}
+.no-js .cue,.static .cue{display:none}
+</style>
+  <section class="threshold" id="threshold" aria-label="المدخل">
+    <div class="stage">
+      <canvas class="dust" aria-hidden="true"></canvas>
+      <h1 class="lintel">قِصّة</h1>
+      <div class="door">
+        <picture>
+          <source media="(orientation: portrait), (max-width: 899px) and (min-height: 541px)" srcset="assets/img/wall-port-sm.webp 512w, assets/img/wall-port.webp 1024w" sizes="100vw" width="1024" height="1536">
+          <img class="door__wall" width="1536" height="1024" src="assets/img/wall-land.webp" srcset="assets/img/wall-land-sm.webp 768w, assets/img/wall-land.webp 1536w" sizes="70vw" alt="" fetchpriority="high">
+        </picture>
+        <div class="door__frame">
+          <video class="door__view" muted playsinline preload="none" data-poster="assets/video/door-poster.webp" data-small="assets/video/door.mp4" data-large="assets/video/door-1080.mp4" aria-label="رجلٌ بثيابٍ بابليّة يدفع بابًا مزخرفًا ويدخل إلى ممرٍّ مضاء، من قصة النمرود"></video>
+          <div class="door__glow" aria-hidden="true"></div>
+          <div class="door__leaf" aria-hidden="true"><span class="door__key"></span></div>
+          <div class="door__sill" aria-hidden="true"></div>
+          <div class="door__veil" aria-hidden="true"></div>
+        </div>
+        <div class="door__spill" aria-hidden="true"></div>
+      </div>
+      <div class="threshold__words">
+        <p class="tagline">خلفَ كلِّ بابٍ حكاية.</p>
+        <p class="lede">قصصٌ من التاريخ وقصص الأنبياء، مرسومةٌ ومرويّة، في حلقاتٍ لا تتجاوز ثلاث دقائق.</p>
+        <div class="actions">
+          <a class="btn btn--light" href="#stories">ادخل</a>
+          <a class="btn btn--line" href="https://www.instagram.com/qissa_ar/" rel="noopener" target="_blank">تابع على إنستغرام</a>
+        </div>
+      </div>
+      <p class="cue" aria-hidden="true">مرِّر</p>
+    </div>
+  </section>
+
+<style>
+/* ---------- the hall ---------- */
+.hall{position:relative;z-index:1;background:var(--night) var(--grain);padding:clamp(5rem,12vw,9rem) clamp(1.25rem,5vw,4rem) clamp(4rem,9vw,7rem);text-align:center;overflow:hidden;overflow:clip}
+.hall h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.hall__note{color:var(--parch-2);margin:.75rem auto 0;max-width:36rem}
+.hall__doors{list-style:none;margin:clamp(3rem,7vw,5rem) auto 0;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2rem,5vw,4.5rem) clamp(.9rem,4vw,4rem);align-items:start}
+.hdoor{position:relative;display:grid;justify-items:center;gap:1rem;text-decoration:none;--glow:var(--lamp)}
+.hdoor__frame{position:relative;width:100%;max-width:260px;aspect-ratio:9/16;perspective:1100px;background:#050403;box-shadow:0 0 0 1px rgb(239 228 207 / .08);border-radius:calc(50% * var(--arch,1)) calc(50% * var(--arch,1)) 0 0 / calc(28.125% * var(--arch,1)) calc(28.125% * var(--arch,1)) 0 0}
+.hdoor__frame img,.hdoor__frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out);border-radius:calc(50% * var(--arch,1)) calc(50% * var(--arch,1)) 0 0 / calc(28.125% * var(--arch,1)) calc(28.125% * var(--arch,1)) 0 0}
+.hdoor__glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;border-radius:calc(50% * var(--arch,1)) calc(50% * var(--arch,1)) 0 0 / calc(28.125% * var(--arch,1)) calc(28.125% * var(--arch,1)) 0 0;background:linear-gradient(270deg,var(--glow),transparent 24%);background:linear-gradient(270deg,color-mix(in srgb,var(--glow) 85%,#fff),color-mix(in srgb,var(--glow) 45%,transparent) 6%,transparent 24%)}
+.hdoor__leaf{position:absolute;inset:0;z-index:1;transform-origin:left center;transform:rotateY(13deg);background:url(assets/img/door-leaf-sm.webp) center/100% 100% no-repeat;filter:brightness(.8);backface-visibility:hidden;border-radius:calc(50% * var(--arch,1)) calc(50% * var(--arch,1)) 0 0 / calc(28.125% * var(--arch,1)) calc(28.125% * var(--arch,1)) 0 0}
+
+.hdoor__spill{position:absolute;top:100%;left:50%;width:150%;height:40%;translate:-50% 0;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);background:linear-gradient(var(--glow),transparent 80%);background:linear-gradient(color-mix(in srgb,var(--glow) 42%,transparent),transparent 80%);opacity:.15;pointer-events:none;transform-origin:50% 0}
+.hdoor:hover .hdoor__frame img,.hdoor:hover .hdoor__frame video{transform:scale(1.05)}
+.hdoor:focus-visible{outline:none}
+.hdoor:focus-visible .hdoor__frame{outline:2px solid var(--lamp);outline-offset:6px}
+.hdoor__frame{overflow:visible}
+.hdoor__name{font-family:var(--display);font-size:clamp(1.05rem,2.4vw,1.6rem);line-height:1.35;min-height:2.7em;display:grid;align-content:start}
+.hdoor__meta{display:block;font-family:var(--text);font-size:clamp(.8rem,1.4vw,.95rem);color:var(--parch-2);margin-top:.15rem;font-weight:400}
+.no-js .hdoor__leaf,.static .hdoor__leaf{transform:rotateY(80deg)}
+.no-js .hdoor__glow,.static .hdoor__glow{opacity:0}
+.no-js .hdoor__spill,.static .hdoor__spill{opacity:.85}
+</style>
+  <section class="hall" id="stories" aria-labelledby="hall-title">
+    <h2 id="hall-title" data-rise>اختر بابًا</h2>
+    <p class="hall__note" data-rise>كل حكايةٍ حلقاتٌ قصيرة، وكل حلقةٍ تتوقف حيث لا تريدها أن تتوقف.</p>
+    <ol class="hall__doors">
+      <li><a class="hdoor" href="#zarqa" style="--glow:#e0894a">
+        <span class="hdoor__frame"><video muted loop playsinline preload="none" data-poster="assets/video/zarqa-d.webp" data-src="assets/video/zarqa-d.mp4"></video><span class="hdoor__glow" aria-hidden="true"></span><span class="hdoor__leaf" aria-hidden="true"></span><span class="hdoor__spill" aria-hidden="true"></span></span>
+        <span class="hdoor__name">زرقاء اليمامة<span class="hdoor__meta">تراث عربي · القصة كاملة</span></span>
+      </a></li>
+      <li><a class="hdoor" href="#salih" style="--glow:#e6b26a">
+        <span class="hdoor__frame"><video muted loop playsinline preload="none" data-poster="assets/video/salih-d.webp" data-src="assets/video/salih-d.mp4"></video><span class="hdoor__glow" aria-hidden="true"></span><span class="hdoor__leaf" aria-hidden="true"></span><span class="hdoor__spill" aria-hidden="true"></span></span>
+        <span class="hdoor__name">صالح عليه السلام<span class="hdoor__meta">قصص الأنبياء · القصة كاملة</span></span>
+      </a></li>
+      <li><a class="hdoor" href="#osowiec" style="--glow:#c8d04a">
+        <span class="hdoor__frame"><video muted loop playsinline preload="none" data-poster="assets/video/osowiec-d.webp" data-src="assets/video/osowiec-d.mp4"></video><span class="hdoor__glow" aria-hidden="true"></span><span class="hdoor__leaf" aria-hidden="true"></span><span class="hdoor__spill" aria-hidden="true"></span></span>
+        <span class="hdoor__name">هجوم الموتى<span class="hdoor__meta">قصة حقيقية · ١٩١٥ · القصة كاملة</span></span>
+      </a></li>
+      <li><a class="hdoor" href="#zahak" style="--glow:#e3b44f">
+        <span class="hdoor__frame"><video muted loop playsinline preload="none" data-poster="assets/video/zahak-d.webp" data-src="assets/video/zahak-d.mp4"></video><span class="hdoor__glow" aria-hidden="true"></span><span class="hdoor__leaf" aria-hidden="true"></span><span class="hdoor__spill" aria-hidden="true"></span></span>
+        <span class="hdoor__name">النمرود<span class="hdoor__meta">بابل · ١٠ حلقات</span></span>
+      </a></li>
+      <li><a class="hdoor" href="#ice" style="--glow:#bcd6e6">
+        <span class="hdoor__frame"><video muted loop playsinline preload="none" data-poster="assets/video/ice-d.webp" data-src="assets/video/ice-d.mp4"></video><span class="hdoor__glow" aria-hidden="true"></span><span class="hdoor__leaf" aria-hidden="true"></span><span class="hdoor__spill" aria-hidden="true"></span></span>
+        <span class="hdoor__name">وحيدًا على الجليد<span class="hdoor__meta">قصة حقيقية · ٩ حلقات والقصة كاملة</span></span>
+      </a></li>
+      <li><a class="hdoor" href="#musa" style="--glow:#e9a046">
+        <span class="hdoor__frame"><video muted loop playsinline preload="none" data-poster="assets/video/musa-d.webp" data-src="assets/video/musa-d.mp4"></video><span class="hdoor__glow" aria-hidden="true"></span><span class="hdoor__leaf" aria-hidden="true"></span><span class="hdoor__spill" aria-hidden="true"></span></span>
+        <span class="hdoor__name">موسى عليه السلام<span class="hdoor__meta">قصص الأنبياء · قريبًا</span></span>
+      </a></li>
+    </ol>
+  </section>
+
+<style>
+/* ---------- rooms ---------- */
+.room{position:relative;z-index:1;--bg:#111;--ink:var(--parch);--ink-2:var(--parch-2);--accent:var(--lamp);background:var(--bg);color:var(--ink);padding:clamp(4rem,9vw,7.5rem) clamp(1.25rem,6vw,5rem);overflow:hidden;overflow:clip}
+.room__inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,7vw,6rem);align-items:center}
+.room:nth-of-type(even) .room__media{order:2}
+.room__media{position:relative;justify-self:center;width:min(100%,400px)}
+.room__media::before{content:"";position:absolute;inset:-14px -14px 0;border:1px solid rgb(127 127 127 / .3);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-bottom:0;pointer-events:none;border-radius:999px 999px 0 0}
+.room__window{position:relative;aspect-ratio:9/16;overflow:hidden;background:#050403;box-shadow:0 30px 80px -35px rgb(0 0 0 / .8);border-radius:calc(50% * var(--arch,1)) calc(50% * var(--arch,1)) 0 0 / calc(28.125% * var(--arch,1)) calc(28.125% * var(--arch,1)) 0 0}
+.room__window img,.room__window video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.js .hdoor__frame video,.js .room__window video{opacity:0;transition:opacity .45s}
+.js .hdoor__frame video.is-live,.js .room__window video.is-live{opacity:1}
+.room__text{display:grid;gap:1.1rem;max-width:34rem}
+.room h3{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.15}
+.room__meta{color:var(--ink-2);font-size:1rem}
+.soon{display:inline-block;padding:0 .75em;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:600}
+.room__line{text-wrap:pretty;font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.6;padding-block:1.1rem;border-block:1px solid rgb(127 127 127 / .3);border-block:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.room__links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.4rem}
+.room .btn--fill{background:var(--accent);color:var(--bg)}
+.room .btn--fill:hover{background:var(--accent);background:color-mix(in srgb,var(--accent) 80%,var(--ink))}
+.room .btn--line{border-color:rgb(127 127 127 / .5);border-color:color-mix(in srgb,var(--ink) 35%,transparent);color:var(--ink)}
+.room .btn--line:hover{border-color:var(--ink)}
+.room--zarqa{--bg:#2a121d;--ink:#f6e6d6;--ink-2:#dcc4b4;--accent:#e0894a}
+.room--salih{--bg:#ead8bb;--ink:#2a190c;--ink-2:#5a4330;--accent:#8a3c1a;color-scheme:light}
+.room--salih ::selection{background:#8a3c1a;color:#fff}
+.room--salih :focus-visible{outline-color:#8a3c1a}
+.room--osowiec{--bg:#12170b;--ink:#ebe8d0;--ink-2:#c9c8ae;--accent:#c8d04a}
+.room--zahak{--bg:#0e1838;--ink:#f1e6cc;--ink-2:#d8ccad;--accent:#e3b44f}
+.room--ice{--bg:#e3eaee;--ink:#111a22;--ink-2:#33434f;--accent:#1d4a68;color-scheme:light}
+.room--ice ::selection{background:#1d4a68;color:#fff}
+.room--ice :focus-visible{outline-color:#1d4a68}
+.room--musa{--bg:#2a1608;--ink:#f3e2c2;--ink-2:#e0c89f;--accent:#e9a046}
+@media (max-width:760px){.room__inner{grid-template-columns:1fr}.room:nth-of-type(even) .room__media{order:0}.room__media{width:min(78%,340px)}}
+/* without scripts: still frames instead of clips */
+.no-js .door__view,.no-js .hdoor__frame video,.no-js .room__window video{visibility:hidden}
+.no-js .door__frame{background:#030202 url(assets/video/door-poster.webp) center/cover}
+.no-js .hdoor__frame,.no-js .room__window{background-position:center;background-size:cover}
+.no-js a[href="#zarqa"] .hdoor__frame{background-image:url(assets/video/zarqa-d.webp)}.no-js a[href="#salih"] .hdoor__frame{background-image:url(assets/video/salih-d.webp)}.no-js a[href="#osowiec"] .hdoor__frame{background-image:url(assets/video/osowiec-d.webp)}
+.no-js a[href="#zahak"] .hdoor__frame{background-image:url(assets/video/zahak-d.webp)}.no-js a[href="#ice"] .hdoor__frame{background-image:url(assets/video/ice-d.webp)}.no-js a[href="#musa"] .hdoor__frame{background-image:url(assets/video/musa-d.webp)}
+.no-js #zarqa .room__window{background-image:url(assets/video/zarqa-1-poster.webp)}.no-js #salih .room__window{background-image:url(assets/video/salih-1-poster.webp)}.no-js #osowiec .room__window{background-image:url(assets/video/osowiec-1-poster.webp)}
+.no-js #zahak .room__window{background-image:url(assets/video/zahak-1-poster.webp)}.no-js #ice .room__window{background-image:url(assets/video/ice-1-poster.webp)}.no-js #musa .room__window{background-image:url(assets/video/musa-1-poster.webp)}
+</style>
+  <article class="room room--zarqa" id="zarqa" aria-labelledby="zarqa-title">
+    <div class="room__inner">
+      <div class="room__media"><div class="room__window">
+        <video muted loop playsinline preload="none" data-poster="assets/video/zarqa-1-poster.webp" data-src="assets/video/zarqa-1.mp4" aria-label="صفٌّ طويل من رجالٍ يحملون أغصان النخل، يتلوّى في الصحراء نحو قرية"></video>
+      </div></div>
+      <div class="room__text">
+        <h3 id="zarqa-title" data-rise>زرقاء اليمامة</h3>
+        <p class="room__meta" data-rise>تراث عربي · اليمامة · القصة كاملة</p>
+        <p class="room__line" data-rise>رأت الشجرَ يمشي نحو قومها، فحذّرتهم… فضحكوا منها.</p>
+        <div class="room__links" data-rise><a class="btn btn--fill" href="https://www.youtube.com/watch?v=nvrvG6jV0So" rel="noopener" target="_blank">القصة كاملة على يوتيوب</a><a class="btn btn--line" href="https://www.instagram.com/qissa_ar/" rel="noopener" target="_blank">تابع على إنستغرام</a></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="room room--salih" id="salih" aria-labelledby="salih-title">
+    <div class="room__inner">
+      <div class="room__media"><div class="room__window">
+        <video muted loop playsinline preload="none" data-poster="assets/video/salih-1-poster.webp" data-src="assets/video/salih-1.mp4" aria-label="جمعٌ كبير يحيط بصخرةٍ عظيمة في وادٍ بين الجبال"></video>
+      </div></div>
+      <div class="room__text">
+        <h3 id="salih-title" data-rise>صالح عليه السلام</h3>
+        <p class="room__meta" data-rise>قصص الأنبياء · ديار ثمود · القصة كاملة</p>
+        <p class="room__line" data-rise>قومٌ نحتوا الجبالَ بيوتًا، وطلبوا آية… فخرجت لهم ناقةٌ من صخرة.</p>
+        <div class="room__links" data-rise><a class="btn btn--fill" href="https://www.youtube.com/watch?v=pBSEN7r4afE" rel="noopener" target="_blank">القصة كاملة على يوتيوب</a><a class="btn btn--line" href="https://www.instagram.com/qissa_ar/" rel="noopener" target="_blank">تابع على إنستغرام</a></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="room room--osowiec" id="osowiec" aria-labelledby="osowiec-title">
+    <div class="room__inner">
+      <div class="room__media"><div class="room__window">
+        <video muted loop playsinline preload="none" data-poster="assets/video/osowiec-1-poster.webp" data-src="assets/video/osowiec-1.mp4" aria-label="قبضةٌ تخرج من غازٍ أخضر بين الأسلاك الشائكة"></video>
+      </div></div>
+      <div class="room__text">
+        <h3 id="osowiec-title" data-rise>هجوم الموتى</h3>
+        <p class="room__meta" data-rise>قصة حقيقية · قلعة أوسوفيتس · ١٩١٥ · القصة كاملة</p>
+        <p class="room__line" data-rise>غيمةُ غازٍ خضراء غطّت القلعة… ثم خرج من الخنادق رجالٌ ظنّهم العدوّ موتى.</p>
+        <div class="room__links" data-rise><a class="btn btn--fill" href="https://www.youtube.com/watch?v=hgkvQD78384" rel="noopener" target="_blank">القصة كاملة على يوتيوب</a><a class="btn btn--line" href="https://www.instagram.com/qissa_ar/" rel="noopener" target="_blank">تابع على إنستغرام</a></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="room room--zahak" id="zahak" aria-labelledby="zahak-title">
+    <div class="room__inner">
+      <div class="room__media"><div class="room__window">
+        <video muted loop playsinline preload="none" data-poster="assets/video/zahak-1-poster.webp" data-src="assets/video/zahak-1.mp4" aria-label="شيخٌ بثيابٍ ممزّقة يهوي في ظلامٍ تحت قوسٍ بابليٍّ مزخرف"></video>
+      </div></div>
+      <div class="room__text">
+        <h3 id="zahak-title" data-rise>النمرود</h3>
+        <p class="room__meta" data-rise>بابل · ١٠ حلقات</p>
+        <p class="room__line" data-rise>أميرٌ يطلب قوّةً لا يملكها أحد، ومعلّمٌ غامض يعطيه درسًا بعد درس… ولكلّ درسٍ ثمن.</p>
+        <div class="room__links" data-rise><a class="btn btn--fill" href="https://www.instagram.com/qissa_ar/" rel="noopener" target="_blank">شاهد الحلقات على إنستغرام</a><a class="btn btn--line" href="https://www.youtube.com/shorts/WsAnFAx0S4Y" rel="noopener" target="_blank">الحلقة الأولى على يوتيوب</a></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="room room--ice" id="ice" aria-labelledby="ice-title">
+    <div class="room__inner">
+      <div class="room__media"><div class="room__window">
+        <video muted loop playsinline preload="none" data-poster="assets/video/ice-1-poster.webp" data-src="assets/video/ice-1.mp4" aria-label="رجلان يجرّان زلّاجةً مع كلابها على الجليد"></video>
+      </div></div>
+      <div class="room__text">
+        <h3 id="ice-title" data-rise>وحيدًا على الجليد</h3>
+        <p class="room__meta" data-rise>قصة حقيقية · القارة القطبية الجنوبية · ١٩١٢ · ٩ حلقات</p>
+        <p class="room__line" data-rise>ثلاثة رجال، وآلاف الكيلومترات من الجليد، وشقٌّ في الأرض لا تراه حتى تسقط فيه.</p>
+        <div class="room__links" data-rise><a class="btn btn--fill" href="https://www.youtube.com/watch?v=JHUKTrdMp-c" rel="noopener" target="_blank">القصة كاملة على يوتيوب</a><a class="btn btn--line" href="https://www.instagram.com/qissa_ar/" rel="noopener" target="_blank">الحلقات على إنستغرام</a></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="room room--musa" id="musa" aria-labelledby="musa-title">
+    <div class="room__inner">
+      <div class="room__media"><div class="room__window">
+        <video muted loop playsinline preload="none" data-poster="assets/video/musa-1-poster.webp" data-src="assets/video/musa-1.mp4" aria-label="قافلةٌ تمشي نحو بوّابةٍ مصريّةٍ عظيمة ينبعث من آخرها ضوء"></video>
+      </div></div>
+      <div class="room__text">
+        <h3 id="musa-title" data-rise>قصة موسى عليه السلام</h3>
+        <p class="room__meta" data-rise>قصص الأنبياء · مصر · <span class="soon">قريبًا</span></p>
+        <p class="room__line" data-rise>ذبحَ جنودُ فرعونَ كلَّ مولودٍ ذكر… وفي بيتٍ صغير، امرأةٌ حامل.</p>
+        <div class="room__links" data-rise><a class="btn btn--fill" href="https://www.instagram.com/qissa_ar/" rel="noopener" target="_blank">تابعنا لتصلك أول حلقة</a></div>
+      </div>
+    </div>
+  </article>
+
+<style>
+/* ---------- youtube, about, contact, footer ---------- */
+.films{position:relative;z-index:1;background:#080706;padding:clamp(4.5rem,10vw,8rem) clamp(1.25rem,6vw,5rem)}
+.films__head{text-align:center;display:grid;justify-items:center;gap:.8rem;margin-bottom:clamp(2.5rem,6vw,4rem)}
+.films__head h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.films__head p{color:var(--parch-2);max-width:34rem}
+.films__list{list-style:none;margin:0 auto;padding:0;max-width:1120px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.75rem,4vw,3rem) clamp(1rem,3vw,2rem)}
+.films__item--lead{grid-column:1/-1}
+.film{display:grid;gap:.45rem;text-decoration:none}
+.film__screen{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:clamp(14px,1.8vw,22px);box-shadow:0 0 0 1px rgb(239 228 207 / .1),0 30px 70px -30px rgb(var(--lamp-rgb) / .25)}
+.film__screen img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.film:hover .film__screen img{transform:scale(1.04)}
+.film__time{position:absolute;bottom:.7rem;left:.7rem;padding:.1rem .6rem;background:rgb(0 0 0 / .72);color:#fff;font-size:.85rem;border-radius:999px;font-variant-numeric:tabular-nums}
+.film__play{position:absolute;inset:0;margin:auto;width:clamp(3rem,6vw,4.5rem);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:rgb(12 10 8 / .55);border:1px solid rgb(239 228 207 / .5);color:var(--parch);opacity:0;scale:.85;transition:opacity .5s,scale .6s var(--ease-out)}
+.film__play svg{width:42%;height:42%;margin-inline-start:-8%}
+.film:hover .film__play,.film:focus-visible .film__play{opacity:1;scale:1}
+.film__title{font-family:var(--display);font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.35;margin-top:.5rem}
+.films__item--lead .film__title{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.film__line{color:var(--parch-2);font-size:1rem;line-height:1.7}
+.films__more{text-align:center;margin-top:clamp(2.5rem,6vw,4rem)}
+@media (max-width:760px){.films__list{grid-template-columns:1fr}}
+.about,.contact{position:relative;z-index:1;background:var(--night) var(--grain);padding:clamp(4rem,9vw,7rem) clamp(1.25rem,6vw,5rem);border-top:1px solid var(--line)}
+.about__inner,.contact__inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(1.5rem,6vw,5rem)}
+.about h2,.contact h2{font-size:clamp(2rem,4.4vw,3rem)}
+.about__body{display:grid;gap:1.2rem;max-width:38rem;font-size:clamp(1.08rem,1.6vw,1.22rem);line-height:1.95}
+.contact dl{margin:0;display:grid;gap:1.5rem}
+.contact dt{color:var(--parch-2);font-size:1rem}
+.contact dd{margin:0;font-size:clamp(1.25rem,2.6vw,1.75rem);font-weight:600}
+.contact dd a{text-decoration:none;border-bottom:1px solid rgb(var(--lamp-rgb) / .5);transition:color .3s,border-color .3s}
+.contact dd a:hover{color:var(--lamp);border-color:var(--lamp)}
+.social{list-style:none;margin:2.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 1.75rem;font-size:1rem}
+.social a{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;text-decoration:none;color:var(--parch-2);transition:color .3s}
+.social a:hover{color:var(--parch)}
+.social svg{width:1.05rem;height:1.05rem;flex:none}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+footer{position:relative;z-index:1;background:var(--night);padding:2.5rem clamp(1.25rem,6vw,5rem) 3rem;border-top:1px solid var(--line);color:var(--parch-2);font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+@media (max-width:760px){.about__inner,.contact__inner{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+  <section class="films" id="films" aria-labelledby="films-title">
+    <div class="films__head">
+      <h2 id="films-title" data-rise>القصص كاملة</h2>
+      <p data-rise>حين تنتهي الحلقات، تُجمع الحكاية كاملةً في فيديو واحد على يوتيوب.</p>
+    </div>
+    <ul class="films__list">
+      <li class="films__item films__item--lead" id="film-zarqa"><a class="film" href="https://www.youtube.com/watch?v=nvrvG6jV0So" rel="noopener" target="_blank">
+        <span class="film__screen"><img src="assets/films/zarqa-640.webp" srcset="assets/films/zarqa-640.webp 640w, assets/films/zarqa-1280.webp 1280w" sizes="(min-width: 900px) 1040px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="امرأةٌ من ورقٍ مطويّ تطلّ من صخرةٍ على قريةٍ في الصحراء عند الغروب، وعنوان: زرقاء اليمامة"><span class="film__time ltr">١٤:٤٤</span><span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+        <span class="film__title">زرقاء اليمامة</span><span class="film__line">رأت الجيش قبل أن يصل… ولم يصدّقها أحد.</span>
+      </a></li>
+      <li class="films__item" id="film-salih"><a class="film" href="https://www.youtube.com/watch?v=pBSEN7r4afE" rel="noopener" target="_blank">
+        <span class="film__screen"><img src="assets/films/salih-640.webp" srcset="assets/films/salih-640.webp 640w, assets/films/salih-1280.webp 1280w" sizes="(min-width: 900px) 340px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="ناقةٌ تقف أمام جبالٍ منحوتةٍ بالبيوت، وعنوان: قصة نبي الله صالح عليه السلام"><span class="film__time ltr">١٦:٠٩</span><span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+        <span class="film__title">صالح عليه السلام وقوم ثمود</span><span class="film__line">ناقةٌ من صخرة… ثم صيحةٌ واحدة.</span>
+      </a></li>
+      <li class="films__item" id="film-osowiec"><a class="film" href="https://www.youtube.com/watch?v=hgkvQD78384" rel="noopener" target="_blank">
+        <span class="film__screen"><img src="assets/films/osowiec-640.webp" srcset="assets/films/osowiec-640.webp 640w, assets/films/osowiec-1280.webp 1280w" sizes="(min-width: 900px) 340px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="جنديٌّ ملثّمٌ بقماشٍ ممزّق وسط غازٍ أصفر، وعنوان: هجوم الموتى"><span class="film__time ltr">١١:٠٢</span><span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+        <span class="film__title">هجوم الموتى</span><span class="film__line">ستّون جنديًا يحتضرون أوقفوا سبعة آلاف.</span>
+      </a></li>
+      <li class="films__item" id="film-ice"><a class="film" href="https://www.youtube.com/watch?v=JHUKTrdMp-c" rel="noopener" target="_blank">
+        <span class="film__screen"><img src="assets/films/ice-640.webp" srcset="assets/films/ice-640.webp 640w, assets/films/ice-1280.webp 1280w" sizes="(min-width: 900px) 340px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="رجلٌ وحيد يمشي في صحراءٍ من الجليد وخلفه آثار أقدامه، وعنوان: وحيدًا على الجليد"><span class="film__time ltr">٢٤:٠١</span><span class="film__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+        <span class="film__title">وحيدًا على الجليد</span><span class="film__line">رحلة نجاةٍ حقيقيّة في القطب الجنوبي، ١٩١٢.</span>
+      </a></li>
+    </ul>
+    <div class="films__more" data-rise><a class="btn btn--line" href="https://www.youtube.com/@qissa_ar" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg> كل الحكايات على القناة</a></div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about__inner">
+      <h2 id="about-title" data-rise>عن قِصّة</h2>
+      <div class="about__body">
+        <p data-rise>بدأت قِصّة من حبّنا للعربية الفصحى، لغة الضاد. أردنا أن يسمعها الناس في حكاية، لا في درس.</p>
+        <p data-rise>نقصُّ من أخبار الأوّلين والآخِرين ما يشدُّ السامع من أوّل الحكاية إلى آخرها.</p>
+        <p data-rise>وكل حلقة نصنعها بأنفسنا، من الكتابة والإلقاء إلى توليد الصورة والإخراج، لأننا نؤمن أن المحتوى العربي قادرٌ على أن ينافس أي محتوى في العالم.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="contact__inner">
+      <h2 id="contact-title" data-rise>تواصل</h2>
+      <div>
+        <dl>
+          <div data-rise><dt>للتعاون والرعاية</dt><dd><a class="ltr" href="mailto:business@qissa-ar.com">business@qissa-ar.com</a></dd></div>
+          <div data-rise><dt>لأيِّ شيءٍ آخر</dt><dd><a class="ltr" href="mailto:hello@qissa-ar.com">hello@qissa-ar.com</a></dd></div>
+        </dl>
+        <ul class="social" aria-label="حسابات قِصّة" data-rise>
+          <li><a href="https://www.instagram.com/qissa_ar/" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>إنستغرام</a></li>
+          <li><a href="https://www.youtube.com/@qissa_ar" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>يوتيوب</a></li>
+          <li><a href="https://www.facebook.com/qissa.ar" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>فيسبوك</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© ٢٠٢٦ قِصّة — جميع الحقوق محفوظة</p>
+  <p>كل الرسوم والمقاطع في هذا الموقع من حلقات قِصّة.</p>
+</footer>
+
+<script src="assets/js/gsap.min.js" defer></script>
+<script src="assets/js/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/lenis.min.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.querySelector('.stage');
+  const doorVideo = document.querySelector('.door__view');
+  const lite = !!(navigator.connection && navigator.connection.saveData);
+
+  /* a still frame lies under every clip; the clip fades in only once it is really playing,
+     so a phone never shows black while a clip loads (and still frames stay if a phone blocks video) */
+  document.querySelectorAll('video[data-poster]:not(.door__view)').forEach((v) => {
+    const s = document.createElement('img'); s.className = 'still'; s.alt = ''; s.loading = 'lazy'; s.decoding = 'async'; s.src = v.dataset.poster; v.before(s);
+    v.addEventListener('playing', () => v.classList.add('is-live'), { once: true });
+  });
+  /* the door's own film, at the size this screen needs, fetched once the first screen has arrived */
+  let doorReady = false;
+  const startDoor = () => { if (doorReady) return; doorReady = true; doorVideo.poster = doorVideo.dataset.poster;
+    if (!reduce && !lite) { doorVideo.preload = 'auto'; doorVideo.src = innerWidth >= 900 ? doorVideo.dataset.large : doorVideo.dataset.small; }
+    if (root.classList.contains('static')) { doorVideo.loop = true; playVideo(doorVideo); } };
+  if (document.readyState === 'complete') setTimeout(startDoor, 0); else addEventListener('load', startDoor, { once: true });
+  addEventListener('scroll', startDoor, { once: true, passive: true });
+
+  /* lazy video: load and play only while visible */
+  const loadVideo = (v) => { if (v.dataset.src && !v.getAttribute('src')) { v.preload = 'auto'; v.src = v.dataset.src; } };
+  const playVideo = (v) => { if (reduce || lite) return; loadVideo(v); const p = v.play(); if (p) p.catch(() => {}); };
+  const pauseVideo = (v) => { if (!v.paused) v.pause(); };
+
+  if (!window.gsap || !window.ScrollTrigger || reduce) {
+    root.classList.add('static', 'past-hero');
+    if (!reduce) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting ? playVideo(e.target) : pauseVideo(e.target)), { threshold: 0.3 });
+      document.querySelectorAll('video[data-src]').forEach((v) => io.observe(v));
+    }
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* smooth scroll */
+  let lenis = null;
+  if (window.Lenis && matchMedia('(pointer: fine)').matches) {
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+    root.classList.add('has-lenis');
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href'); const el = id.length > 1 ? document.querySelector(id) : null;
+    if (id === '#top' || el) { e.preventDefault(); const target = id === '#top' ? 0 : el;
+      if (lenis) lenis.scrollTo(target, { duration: 1.6 }); else (id === '#top' ? scrollTo({ top: 0, behavior: 'smooth' }) : el.scrollIntoView({ behavior: 'smooth' }));
+      if (el) setTimeout(() => el.setAttribute('tabindex', '-1') || el.focus({ preventScroll: true }), 900); }
+  }));
+
+  /* ---- the door film ---- */
+  const door = document.querySelector('.door');
+  const frame = document.querySelector('.door__frame');
+  const leaf = document.querySelector('.door__leaf');
+  const words = document.querySelectorAll('.lintel, .threshold__words, .cue');
+  gsap.set(leaf, { rotationY: 0 });
+  gsap.set('.door__spill', { scaleY: 0.16, scaleX: 0.9, opacity: 0.55 });
+
+  /* step up to the threshold: the doorway grows until it nearly fills the screen's height, no further */
+  const FOCUS = 0.5;
+  gsap.set(door, { transformOrigin: '50% 50%' });
+  const push = () => Math.max(1.15, Math.min(stage.clientHeight * 0.9 / frame.offsetHeight, 2.4));
+  const shiftY = () => stage.clientHeight / 2 - (door.offsetTop + door.offsetHeight * FOCUS);
+  let videoStarted = false;
+  const light = { v: 0 }; const setLight = () => stage.style.setProperty('--light', light.v.toFixed(3));
+  const film = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: '#threshold', start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.6),
+      scrub: 0.6, pin: '.stage', anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        root.classList.toggle('past-hero', self.progress > 0.97);
+        if (self.progress > 0.12 && !videoStarted) { videoStarted = true; doorVideo.currentTime = 0; playVideo(doorVideo); }
+        if (self.progress < 0.04 && videoStarted) { videoStarted = false; pauseVideo(doorVideo); doorVideo.currentTime = 0; }
+      },
+      onLeave: () => root.classList.add('past-hero'),
+      onEnterBack: () => root.classList.remove('past-hero')
+    }
+  });
+  film
+    .to('.cue', { opacity: 0, duration: 0.06 }, 0)
+    .to('.door__glow', { opacity: 1, duration: 0.08 }, 0.04)
+    .to('.door__sill', { opacity: 0, duration: 0.12 }, 0.06)
+    .to(leaf, { rotationY: 88, duration: 0.42, ease: 'power2.inOut' }, 0.04)
+    .to('.door__glow', { opacity: 0, duration: 0.14 }, 0.32)
+    .to(light, { v: 1, duration: 0.4, onUpdate: setLight }, 0.04)
+    .to('.door__spill', { scaleY: 1, scaleX: 1, opacity: 0.9, duration: 0.42, ease: 'power2.out' }, 0.06)
+    .to(words, { opacity: 0, y: (i) => i === 0 ? -50 : 50, filter: 'blur(6px)', duration: 0.2, ease: 'power1.in' }, 0.5)
+    .to('.door__spill', { opacity: 0, duration: 0.15 }, 0.55)
+    .to(door, { scale: push, y: shiftY, duration: 0.4, ease: 'power2.inOut' }, 0.56)
+    .to('.door__veil', { opacity: 0.6, duration: 0.2 }, 0.8)
+    .to({}, { duration: 0.02 }, 0.98);
+
+  /* dust in the light */
+  const cv = document.querySelector('.dust'); const ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, motes = [], running = false, looping = false, lastW = 0;
+  /* torch flicker, only while the door is on screen */
+  /* updated a dozen times a second, not every frame: a torch needs no more, and phones repaint less */
+  let fl = 1, target = 1, tick = 0, lastFl = '';
+  gsap.ticker.add(() => {
+    if (!running || ++tick % 5) return;
+    if (Math.random() < 0.26) target = 0.82 + Math.random() * 0.34;
+    fl += (target - fl) * 0.47; const s = fl.toFixed(2);
+    if (s !== lastFl) { lastFl = s; stage.style.setProperty('--flick', s); }
+  });
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = stage.clientWidth; H = stage.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (W === lastW) return; lastW = W;
+    motes = Array.from({ length: Math.round(Math.min(70, W / 18)) }, () => ({ x: W / 2 + (Math.random() - 0.5) * W * 0.5, y: Math.random() * H, r: 0.6 + Math.random() * 1.8, vy: -(0.08 + Math.random() * 0.25), vx: (Math.random() - 0.5) * 0.12, a: 0.15 + Math.random() * 0.5, ph: Math.random() * 6.28 })); };
+  const draw = () => {
+    if (!running) { looping = false; return; }
+    ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+    for (const m of motes) {
+      m.y += m.vy; m.x += m.vx + Math.sin((m.ph += 0.01)) * 0.08;
+      if (m.y < -5) { m.y = H + 5; m.x = W / 2 + (Math.random() - 0.5) * W * 0.5; }
+      const dx = Math.abs(m.x - W / 2) / (W * 0.3);
+      const k = Math.max(0, 1 - dx) * (0.12 + 0.88 * light.v) * fl;
+      ctx.fillStyle = `rgba(255, 205, 140, ${(m.a * k).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  };
+  size(); addEventListener('resize', size);
+  ScrollTrigger.create({ trigger: '#threshold', start: 'top bottom', end: () => '+=' + Math.round(innerHeight * 3.8),
+    onToggle: (self) => { running = self.isActive; if (running && !looping) { looping = true; requestAnimationFrame(draw); } } });
+
+  /* ---- the hall: doors open one after another ---- */
+  const hdoors = gsap.utils.toArray('.hdoor');
+  const hall = gsap.timeline({ paused: true });
+  hdoors.forEach((d, i) => {
+    const at = i * 0.18;
+    hall.to(d.querySelector('.hdoor__glow'), { opacity: 0, duration: 0.5 }, at + 0.35)
+        .to(d.querySelector('.hdoor__leaf'), { rotationY: 82, duration: 1.4, ease: 'power3.inOut' }, at)
+        .to(d.querySelector('.hdoor__spill'), { opacity: 0.9, duration: 1.2, ease: 'power2.out' }, at + 0.2);
+  });
+  ScrollTrigger.create({ trigger: '.hall__doors', start: 'top 72%', end: 'bottom top',
+    onEnter: () => hall.play(), onEnterBack: () => hall.play(), onLeaveBack: () => hall.reverse() });
+  document.querySelectorAll('.hall video').forEach((v) => ScrollTrigger.create({ trigger: v.closest('.hdoor'), start: 'top 75%', end: 'bottom 10%',
+    onToggle: (self) => self.isActive ? playVideo(v) : pauseVideo(v) }));
+
+  /* ---- rooms: the window opens like a door, the scene settles ---- */
+  gsap.utils.toArray('.room').forEach((room) => {
+    const win = room.querySelector('.room__window'); const media = win.querySelectorAll('img, video'); const vid = win.querySelector('video');
+    gsap.fromTo(win, { clipPath: 'inset(0% 47% 0% 47%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
+      scrollTrigger: { trigger: room, start: 'top 85%', end: 'top 25%', scrub: 0.8 } });
+    gsap.fromTo(media, { scale: 1.28 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: room, start: 'top 85%', end: 'bottom top', scrub: 0.8 } });
+    if (vid) ScrollTrigger.create({ trigger: room, start: 'top 70%', end: 'bottom 20%', onToggle: (self) => self.isActive ? playVideo(vid) : pauseVideo(vid) });
+  });
+
+  /* ---- films: each screen warms up like a projector ---- */
+  gsap.utils.toArray('.film__screen').forEach((sc) => {
+    gsap.fromTo(sc.querySelector('img'), { filter: 'brightness(0.2) saturate(0.4)', scale: 1.08 }, { filter: 'brightness(1) saturate(1)', scale: 1, ease: 'none',
+      scrollTrigger: { trigger: sc, start: 'top 92%', end: 'top 45%', scrub: 0.8 } });
+  });
+
+  /* ---- words rise into place ---- */
+  gsap.utils.toArray('[data-rise]').forEach((el) => {
+    gsap.from(el, { y: 26, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' } });
+  });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+});
+</script>
+</body>
+</html>
