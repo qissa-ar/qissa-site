@@ -113,9 +113,23 @@ p{margin:0}
 .tagline{font-family:var(--display);font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.3}
 .lede{color:var(--parch);opacity:.9;font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.8}
 .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-top:.5rem}
-.cue{position:absolute;left:clamp(1.25rem,4vw,3rem);bottom:2rem;display:grid;justify-items:center;gap:.6rem;font-size:.85rem;color:var(--parch-2);writing-mode:vertical-rl;z-index:2}
-.cue::after{content:"";width:1px;height:56px;background:linear-gradient(var(--lamp),transparent);animation:cue 2.4s var(--ease-out) infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+/* scroll hint: a finger swiping up on phones, a mouse wheel on computers; it waits a moment, then goes once the page moves */
+.cue{position:absolute;left:50%;bottom:max(1.1rem,env(safe-area-inset-bottom));translate:-50% 0;z-index:2;pointer-events:none;color:var(--parch-2);text-shadow:0 1px 10px rgb(0 0 0 / .9)}
+.cue__in{display:grid;justify-items:center;gap:.35rem;opacity:0;animation:cue-in .9s var(--ease-out) 1.6s forwards}
+.cue__icon{display:block;width:26px;height:26px;filter:drop-shadow(0 1px 6px rgb(0 0 0 / .8))}
+.cue svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.cue__text{font-size:.8rem;white-space:nowrap;opacity:.85}
+.cue__mouse{display:none}
+.cue__hand{animation:cue-swipe 2.6s ease-in-out 2.2s infinite}
+.cue__wheel{animation:cue-wheel 2s ease-in-out 2.2s infinite}
+@media (hover:hover) and (pointer:fine){.cue__hand{display:none}.cue__mouse{display:block}}
+@keyframes cue-in{to{opacity:1}}
+@keyframes cue-swipe{0%{transform:translateY(9px);opacity:0}18%{opacity:1}62%{transform:translateY(-9px);opacity:1}82%,100%{transform:translateY(-9px);opacity:0}}
+@keyframes cue-wheel{0%{transform:translateY(-1px);opacity:0}20%{opacity:1}70%{transform:translateY(4px);opacity:0}100%{transform:translateY(4px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cue__hand,.cue__wheel{animation:none}}
+.door__frame > .cue{bottom:21%;z-index:4;color:var(--parch)}
+.door__frame > .cue .cue__in{padding:.55rem .9rem;background:radial-gradient(closest-side,rgb(10 7 4 / .55),transparent)}
+.door__frame > .cue .cue__icon{width:28px;height:28px}
 
 /* wide screens: the door stands in the middle of the wall, the words are written beside it */
 @media (orientation:landscape) and (min-width:900px),(orientation:landscape) and (max-height:540px){
@@ -131,7 +145,6 @@ p{margin:0}
   .door__wall{-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
   .lintel{margin-bottom:calc(var(--h) * .26)}
   .threshold__words{margin-top:calc(var(--h) * .21)}
-  .cue{display:none}
 }
 @media (orientation:portrait) and (max-height:760px){.lede{display:none}.stage{--h:min(46svh,480px,calc((100svh - 270px) / 1.5))}}
 @media (orientation:landscape) and (max-height:540px){.lede,.cue{display:none}.stage{padding-block:3.4rem .75rem;--h:min(calc(100svh - 92px),330px)}.lintel{font-size:2.6rem}.tagline{font-size:1.35rem}}
@@ -185,7 +198,7 @@ p{margin:0}
           <a class="btn btn--line" href="https://www.instagram.com/qissa_ar/" rel="noopener" target="_blank">تابع على إنستغرام</a>
         </div>
       </div>
-      <p class="cue" aria-hidden="true">مرِّر</p>
+      <div class="cue" aria-hidden="true"><span class="cue__in"><span class="cue__icon"><svg class="cue__hand" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg><svg class="cue__mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path class="cue__wheel" d="M12 6v4"/></svg></span><span class="cue__text">مرِّر ليُفتح الباب</span></span></div>
     </div>
   </section>
 
@@ -477,6 +490,10 @@ addEventListener('DOMContentLoaded', () => {
   const stage = document.querySelector('.stage');
   const doorVideo = document.querySelector('.door__view');
   const lite = !!(navigator.connection && navigator.connection.saveData);
+  /* on tall screens the scroll hint sits on the door itself (the space under the words is taken); on wide screens it waits under the door */
+  const cue = document.querySelector('.cue'), cueTall = matchMedia('(orientation: portrait), (max-width: 899px) and (min-height: 541px)');
+  const placeCue = () => { const home = cueTall.matches ? document.querySelector('.door__frame') : stage; if (cue && cue.parentNode !== home) home.append(cue); };
+  placeCue(); cueTall.addEventListener ? cueTall.addEventListener('change', placeCue) : cueTall.addListener(placeCue);
 
   /* a still frame lies under every clip; the clip fades in only once it is really playing,
      so a phone never shows black while a clip loads (and still frames stay if a phone blocks video) */
